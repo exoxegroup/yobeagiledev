@@ -1,0 +1,108 @@
+/* Sidebar Styles */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+.sidebar {
+    min-width: 250px;
+    max-width: 250px;
+    background: #343a40;
+    color: #fff;
+    transition: all 0.3s;
+    height: 100vh;
+    position: fixed;
+    overflow-y: auto; /* Add scrollbar when content overflows */
+}
+
+.sidebar.active {
+    margin-left: -250px;
+}
+
+.sidebar .sidebar-header {
+    padding: 20px;
+    background: #2c3136;
+}
+
+.sidebar ul.components {
+    padding: 20px 0;
+    margin-bottom: 60px; /* Add space for footer */
+}
+
+.sidebar ul li a {
+    padding: 10px 20px;
+    font-size: 1.1em;
+    display: block;
+    color: #fff;
+    text-decoration: none;
+}
+
+.sidebar ul li a:hover {
+    background: #2c3136;
+}
+
+.sidebar ul li.active > a {
+    background: #2c3136;
+}
+
+.sidebar ul ul a {
+    font-size: 0.9em !important;
+    padding-left: 40px !important;
+    background: #2c3136;
+}
+
+.sidebar-footer {
+    position: fixed;
+    bottom: 0;
+    width: 250px;
+    padding: 15px;
+    background: #343a40;
+    border-top: 1px solid #2c3136;
+    z-index: 1000;
+}
+
+.sidebar.collapsed .sidebar-footer {
+    width: 70px;
+}
+
+.sidebar.collapsed .sidebar-footer span {
+    display: none;
+}
+
+#content {
+    width: 100%;
+    padding: 20px;
+    min-height: 100vh;
+    transition: all 0.3s;
+    margin-left: 250px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        margin-left: -250px;
+    }
+    .sidebar.active {
+        margin-left: 0;
+    }
+    #content {
+        margin-left: 0;
+    }
+    #content.active {
+        margin-left: 250px;
+    }
+}
+
+/* Responsive table container */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure images and other media fit within their containers */
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
